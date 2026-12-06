@@ -40,3 +40,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local planning notes and tooling (not part of the site)
+/PLAN.md
+/DESIGN-PLAN.md
+.claude/
+.vscode/
+Thumbs.db
+*.log
