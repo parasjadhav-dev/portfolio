@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0f2a1d;
+  --surface: #163625;
+  --fg: #e8f0d8;
+  --muted: #9db89a;
+  --line: rgba(232, 240, 216, 0.12);
+  --accent: #d4ff3a;
+  --accent-rgb: 212 255 58;
+  --accent2: #9db89a;
+  --accent2-rgb: 157 184 154;
+  --accent-bright: #d4ff3a;
+  --on-accent: #0f2a1d;
+  --shadow: rgba(0, 0, 0, 0.55);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-sans-src), system-ui, sans-serif;
+  --font-serif: var(--font-serif-src), Georgia, serif;
+}
+
+html {
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent-bright);
+  color: #0f2a1d;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Initial states for GSAP-driven entrances. Only applied when motion is allowed,
+   so reduced-motion users (and no-JS via <noscript>) see content immediately. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-hidden],
+  [data-a-hidden],
+  [data-a-line] {
+    opacity: 0;
+  }
+  [data-line] {
+    opacity: 0;
+  }
+  [data-a-word] {
+    /* Dim, but still readable (about 4.7:1 against the page) before the scroll lights it up */
+    opacity: 0.66;
+  }
+  [data-a-frame] {
+    clip-path: inset(100% 0 0 0);
+  }
+  [data-s-hidden],
+  [data-s-tile] {
+    opacity: 0;
+  }
+  [data-s-wipe],
+  [data-s-title] {
+    clip-path: inset(0 100% 0 0);
+  }
+  [data-c-hidden],
+  [data-c-line],
+  [data-pj-hidden],
+  [data-pj-title],
+  [data-pj-head-line] {
+    opacity: 0;
+  }
+  [data-pj-reveal] {
+    clip-path: inset(100% 0 0 0);
+  }
+  [data-c-head-rule],
+  [data-pj-rule],
+  [data-pj-head-rule],
+  [data-a-rule],
+  [data-a-fact-rule],
+  [data-s-head-rule],
+  [data-s-rule] {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot { animation: none !important; }
+}
+
+/* Entrance animations start some elements off to the side; clip them so they never widen the page. */
+main > section,
+footer {
+  overflow-x: clip;
+}
+
+@keyframes enter-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(212, 255, 58, 0.3); }
+  70%, 100% { box-shadow: 0 0 0 18px rgba(212, 255, 58, 0); }
+}
+.enter-pulse:not(:disabled) {
+  animation: enter-pulse 2.4s ease-out infinite;
+}
+
+/* A clear, consistent keyboard focus ring everywhere */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+a:focus-visible,
+button:focus-visible {
+  border-radius: 9999px;
+}
