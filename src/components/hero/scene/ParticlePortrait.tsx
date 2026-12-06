@@ -317,6 +317,7 @@ export default function ParticlePortrait({
   const [sample, setSample] = useState<PortraitSample | null>(null);
   const group = useRef<Group>(null);
   const t0 = useRef<number | null>(null);
+  const clock = useRef(0);
   const placed = useRef(false);
   const box = useRef<ReturnType<typeof measureBox>>(null);
   const portraitMat = useRef<ShaderMaterial>(null);
@@ -415,7 +416,9 @@ export default function ParticlePortrait({
 
   useFrame((state, dt) => {
     const d = Math.min(dt, 0.05);
-    const time = state.clock.elapsedTime;
+    // Own monotonic clock: R3F resets state.clock when the loop is paused, which would replay the intro.
+    clock.current += d;
+    const time = clock.current;
     const pr = gl.getPixelRatio();
 
     // Intro clock starts once the portrait is sampled AND the opening shutter has begun to open.

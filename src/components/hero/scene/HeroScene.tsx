@@ -82,7 +82,7 @@ export default function HeroScene() {
           dpr={[1, quality.maxDpr]}
           camera={{ position: [0, 0, 10], fov: 35 }}
           gl={{ antialias: true, powerPreference: "high-performance" }}
-          frameloop={inView ? "always" : "never"}
+          frameloop={inView ? "always" : "demand"}
         >
           <color attach="background" args={["#0f2a1d"]} />
           <ParticlePortrait count={quality.count} dustCount={quality.dust} onReady={onPortraitReady} />
